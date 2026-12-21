@@ -2,6 +2,7 @@
 // method of converting string names (e.g. keyboard_response) to the associated
 // class names (e.g. KeyboardResponse), without relying on eval.
 import {
+  constants,
   itemClasses
 } from '../system/constants.js'
 
@@ -169,13 +170,14 @@ export default class ItemStore {
    * @param {String} pParent - parent of the item.
    */
   run (name, parent) {
-    // Set the current and its parent item.
-    this._runner._events._currentItem = this._items[name]
-    this._runner._events._currentItem._parent = parent
+    const item = this._items[name]
+    this._runner._events._currentItem = item
+    item._parent = parent
+    // Linked occurrences use the same item instance but start a new run.
+    item._status = constants.STATUS_INITIALIZE
 
-    // Executes the run phase of an item, and updates the item stack.
     this._runner._itemStack.push(name, 'run')
-    this._items[name].run()
+    item.run()
   }
 
   /**

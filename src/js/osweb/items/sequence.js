@@ -1,6 +1,5 @@
 import Item from './item.js'
 import Keyboard from '../backends/keyboard.js'
-import { constants } from '../system/constants.js'
 
 /**
  * Class representing a Sequence item.
@@ -28,10 +27,7 @@ export default class Sequence extends Item {
 
   /** Implements the complete phase of an item. */
   _complete () {
-    // sequence is finalized.
-    this._status = constants.STATUS_FINALIZE
-
-    // Inherited.
+    this._index = 0
     super._complete()
   }
 

@@ -5,9 +5,6 @@ import {
   sortBy
 } from 'lodash'
 
-import {
-  constants
-} from '../system/constants.js'
 import Item from './item.js'
 
 import {
@@ -56,7 +53,7 @@ export default class Loop extends Item {
 
   /** Implements the complete phase of an item. */
   _complete () {
-    this._status = constants.STATUS_FINALIZE
+    this._initialized = false
     super._complete()
   }
 
@@ -310,7 +307,6 @@ export default class Loop extends Item {
       this.python_workspace['this'] = this
       if (this.experiment._javascriptWorkspace._eval(this._break_if)) {
         this._complete()
-        this._initialized = false
         return
       }
     }
